@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Per a tu, Mar 🎄</title>
+<title>Per a tu, guapapreciosa 🎄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -195,7 +195,7 @@
 <body>
 
 <header>
-  <h1 id="title">Per a tu, Mar</h1>
+  <h1 id="title">Per a tu, guapapreciosa</h1>
   <p class="subtitle">Un regal cada dia fins a final d'any ✨</p>
   <p class="countdown" id="countdown"></p>
 </header>
@@ -231,7 +231,7 @@
   <div class="ground"></div>
 </main>
 
-<footer id="footer">Amb carinyo, Marc ♥</footer>
+<footer id="footer">Amb tot l'amor del món, Marc</footer>
 
 <div class="overlay" id="overlay">
   <article class="card" role="dialog" aria-modal="true">
@@ -337,8 +337,8 @@ const opened = new Set(JSON.parse(localStorage.getItem(STORE) || "[]"));
 const unlockDate = d => new Date(CONFIG.any, 11, d.dia, CONFIG.horaObertura, 0, 0);
 const isUnlocked = d => PREVIEW || new Date() >= unlockDate(d);
 
-document.getElementById("title").textContent = `Per a tu, ${CONFIG.nom}`;
-document.getElementById("footer").textContent = `Amb carinyo, ${CONFIG.firma} ♥`;
+document.getElementById("title").textContent = "Per a tu, guapapreciosa";
+document.getElementById("footer").textContent = `Amb tot l'amor del món, ${CONFIG.firma}`;
 
 /* ---------- Regals ---------- */
 const giftsEl = document.getElementById("gifts");
