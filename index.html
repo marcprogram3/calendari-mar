@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per a tu, Mar 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night1: #0b1d3a;
+    --night2: #1a2f5a;
+    --gold: #f6c453;
+    --cream: #fff8ec;
+    --ink: #3a2a2a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    color: #fff;
+    background: radial-gradient(ellipse at top, var(--night2), var(--night1) 70%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 40px;
+  }
+
+  /* ---------- Neu ---------- */
+  .snowflake {
+    position: fixed; top: -10px; color: #fff; pointer-events: none; z-index: 1;
+    animation: fall linear infinite; opacity: .8;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) translateX(var(--drift)); }
+  }
+
+  /* ---------- Capçalera ---------- */
+  header { text-align: center; z-index: 2; position: relative; }
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(246,196,83,.45);
+  }
+  .subtitle { opacity: .85; margin-top: 4px; font-size: 1rem; }
+  .countdown {
+    margin-top: 12px; display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); font-size: .9rem;
+  }
+
+  /* ---------- Escena ---------- */
+  .scene { position: relative; z-index: 2; width: 100%; max-width: 560px; margin-top: 10px; }
+  .tree { display: block; width: min(300px, 75vw); margin: 0 auto; filter: drop-shadow(0 0 20px rgba(80,200,120,.25)); }
+  .tree .light { animation: twinkle 2s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .35; } }
+  .tree .star { transform-origin: 150px 28px; animation: starPulse 3s ease-in-out infinite; }
+  @keyframes starPulse { 50% { transform: scale(1.12); } }
+
+  .gifts {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+    gap: 14px 12px; margin-top: -26px; padding: 0 6px;
+  }
+
+  /* ---------- Regal ---------- */
+  .gift {
+    --w: 70px; --h: 60px; --c: #c0392b; --r: #f6c453;
+    position: relative; width: var(--w); height: var(--h);
+    background: var(--c); border: none; border-radius: 5px; cursor: pointer;
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 6px 14px rgba(0,0,0,.35);
+    transition: transform .2s;
+    font-family: inherit;
+  }
+  .gift:hover { transform: translateY(-4px); }
+  .gift::before { /* cinta vertical */
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 12px;
+    transform: translateX(-50%); background: var(--r);
+  }
+  .gift .lid {
+    position: absolute; left: -5px; right: -5px; top: -12px; height: 16px;
+    background: var(--c); border-radius: 4px; filter: brightness(1.1);
+    box-shadow: 0 3px 4px rgba(0,0,0,.25); transition: transform .5s;
+  }
+  .gift .lid::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 12px;
+    transform: translateX(-50%); background: var(--r);
+  }
+  .gift .bow { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); width: 0; height: 0; }
+  .gift .bow::before, .gift .bow::after {
+    content: ""; position: absolute; top: -10px; width: 18px; height: 12px;
+    border: 4px solid var(--r); border-radius: 50%;
+  }
+  .gift .bow::before { right: 0; transform: rotate(-25deg); }
+  .gift .bow::after  { left: 0;  transform: rotate(25deg); }
+  .gift .num {
+    position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%);
+    background: var(--cream); color: var(--ink); font-weight: 600; font-size: .85rem;
+    border-radius: 999px; padding: 2px 7px; z-index: 2; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  .gift.locked { filter: saturate(.55) brightness(.85); }
+  .gift.locked .num::after { content: " 🔒"; font-size: .7rem; }
+  .gift.ready { animation: glow 1.6s ease-in-out infinite; }
+  @keyframes glow {
+    50% { box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 0 22px 6px rgba(246,196,83,.7); }
+  }
+  .gift.opened .lid { transform: translateY(-10px) rotate(-14deg); }
+  .gift.opened .num::after { content: " ♥"; color: #c0392b; }
+  .gift.shake { animation: shake .45s; }
+  @keyframes shake {
+    20%, 60% { transform: translateX(-6px) rotate(-3deg); }
+    40%, 80% { transform: translateX(6px) rotate(3deg); }
+  }
+
+  .ground {
+    height: 18px; margin: 10px auto 0; width: 92%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.35), transparent 70%);
+  }
+
+  /* ---------- Avís ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px);
+    background: var(--cream); color: var(--ink); padding: 12px 18px; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); z-index: 50; transition: transform .35s;
+    max-width: 90vw; text-align: center; font-weight: 500;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  /* ---------- Targeta ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(5,12,28,.75); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+    opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 40;
+  }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+  .card {
+    position: relative; width: 100%; max-width: 420px; max-height: 92vh; overflow-y: auto;
+    background: var(--cream); color: var(--ink); border-radius: 18px;
+    padding: 30px 24px 22px; text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    transform: scale(.6) rotateX(70deg); transition: transform .6s cubic-bezier(.2,1.3,.4,1);
+    border: 3px solid transparent;
+    background-image: linear-gradient(var(--cream), var(--cream)),
+      repeating-linear-gradient(45deg, #c0392b 0 10px, #fff 10px 20px, #2e8b57 20px 30px, #fff 30px 40px);
+    background-origin: border-box; background-clip: padding-box, border-box;
+  }
+  .overlay.show .card { transform: scale(1) rotateX(0); }
+  .close {
+    position: absolute; top: 10px; right: 12px; background: none; border: none;
+    font-size: 1.6rem; color: #8a7a7a; cursor: pointer; line-height: 1;
+  }
+  .card .date { text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; color: #a0522d; font-weight: 600; }
+  .card h2 { font-family: 'Dancing Script', cursive; font-size: 2.1rem; color: #c0392b; margin: 6px 0 14px; }
+  .card .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: #8a7a7a; margin-bottom: 6px; }
+  .card .message { font-size: 1.02rem; line-height: 1.6; margin-bottom: 22px; text-align: left; white-space: pre-line; }
+  .card .message.after { margin: 20px 0 0; }
+  .card .message:empty { display: none; }
+  .card .song {
+    display: inline-flex; align-items: center; gap: 8px; background: #fdebd0;
+    padding: 8px 14px; border-radius: 999px; font-weight: 600; margin-bottom: 14px;
+  }
+  .card .song .note { animation: bounce 1s ease-in-out infinite; display: inline-block; }
+  @keyframes bounce { 50% { transform: translateY(-4px); } }
+  .card blockquote {
+    font-family: 'Dancing Script', cursive; font-size: 1.5rem; line-height: 1.35;
+    color: #5a3e3e; margin: 6px 0 18px; padding: 0 8px;
+  }
+  .card blockquote::before { content: "“"; color: var(--gold); font-size: 2.2rem; vertical-align: -.4em; margin-right: 2px; }
+  .card blockquote::after  { content: "”"; color: var(--gold); font-size: 2.2rem; vertical-align: -.4em; margin-left: 2px; }
+  .player { border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; background: #000; }
+  .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .player.audio { aspect-ratio: auto; background: none; }
+  .player audio { width: 100%; }
+  .yt-link { display: inline-block; margin-top: 8px; font-size: .8rem; color: #a0522d; }
+  .sign { font-family: 'Dancing Script', cursive; font-size: 1.3rem; margin-top: 16px; color: #c0392b; }
+
+  .intro .steps { text-align: left; margin: 4px 0 20px; }
+  .intro .steps p { line-height: 1.5; margin-bottom: 10px; font-size: 1rem; }
+  .start {
+    font-family: inherit; font-size: 1.05rem; font-weight: 600; color: #fff;
+    background: #c0392b; border: none; border-radius: 999px; padding: 10px 28px;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(192,57,43,.4); transition: transform .2s;
+  }
+  .start:hover { transform: translateY(-2px); }
+  .help {
+    position: fixed; top: 14px; right: 14px; z-index: 30; width: 34px; height: 34px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1);
+    color: #fff; font-family: inherit; font-weight: 600; font-size: 1rem; cursor: pointer;
+  }
+
+  footer { margin-top: 26px; opacity: .55; font-size: .8rem; z-index: 2; position: relative; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Per a tu, Mar</h1>
+  <p class="subtitle">Un regal cada dia fins a final d'any ✨</p>
+  <p class="countdown" id="countdown"></p>
+</header>
+
+<main class="scene">
+  <svg class="tree" viewBox="0 0 300 330" aria-hidden="true">
+    <rect x="135" y="285" width="30" height="40" rx="3" fill="#6b4226"/>
+    <polygon points="150,40 75,140 225,140" fill="#2e8b57"/>
+    <polygon points="150,85 55,205 245,205" fill="#277a4c"/>
+    <polygon points="150,145 35,290 265,290" fill="#1f6b41"/>
+    <!-- garlanda -->
+    <path d="M95 128 Q150 150 205 126" stroke="#f6c453" stroke-width="3" fill="none" opacity=".8"/>
+    <path d="M78 192 Q150 220 222 190" stroke="#f6c453" stroke-width="3" fill="none" opacity=".8"/>
+    <path d="M60 272 Q150 305 240 270" stroke="#f6c453" stroke-width="3" fill="none" opacity=".8"/>
+    <!-- llums -->
+    <g>
+      <circle class="light" cx="120" cy="120" r="6" fill="#e74c3c"/>
+      <circle class="light" cx="175" cy="112" r="6" fill="#f1c40f" style="animation-delay:.4s"/>
+      <circle class="light" cx="150" cy="95"  r="5" fill="#3498db" style="animation-delay:.8s"/>
+      <circle class="light" cx="100" cy="185" r="6" fill="#9b59b6" style="animation-delay:.2s"/>
+      <circle class="light" cx="150" cy="170" r="6" fill="#e74c3c" style="animation-delay:1s"/>
+      <circle class="light" cx="200" cy="182" r="6" fill="#3498db" style="animation-delay:.6s"/>
+      <circle class="light" cx="85"  cy="262" r="6" fill="#f1c40f" style="animation-delay:1.2s"/>
+      <circle class="light" cx="130" cy="240" r="6" fill="#e67e22" style="animation-delay:.3s"/>
+      <circle class="light" cx="180" cy="250" r="6" fill="#e74c3c" style="animation-delay:.9s"/>
+      <circle class="light" cx="220" cy="262" r="6" fill="#9b59b6" style="animation-delay:.5s"/>
+    </g>
+    <polygon class="star" fill="#f6c453"
+      points="150,8 157,24 175,25 161,36 166,53 150,43 134,53 139,36 125,25 143,24"/>
+  </svg>
+
+  <div class="gifts" id="gifts"></div>
+  <div class="ground"></div>
+</main>
+
+<footer id="footer">Amb carinyo, Marc ♥</footer>
+
+<div class="overlay" id="overlay">
+  <article class="card" role="dialog" aria-modal="true">
+    <button class="close" id="close" aria-label="Tancar">×</button>
+    <p class="date" id="cDate"></p>
+    <h2 id="cTitle"></h2>
+    <p class="message" id="cMessage"></p>
+    <div class="song"><span class="note">🎵</span><span id="cSong"></span></div>
+    <blockquote id="cQuote"></blockquote>
+    <div class="player" id="cPlayer"></div>
+    <p class="message after" id="cAfter"></p>
+    <p class="sign" id="cSign"></p>
+  </article>
+</div>
+
+<div class="overlay" id="intro">
+  <article class="card intro" role="dialog" aria-modal="true">
+    <p class="date">Abans de començar</p>
+    <h2 id="iTitle">Hola, Mar</h2>
+    <div class="steps">
+      <p>🎁 Sota l'arbre hi ha un regal per a cada dia fins a final d'any.</p>
+      <p>⏰ Cada matí a les <b id="iHour">9:00</b> se'n desbloqueja un de nou. El que brilla és el que ja pots obrir.</p>
+      <p>🔒 Els altres encara no... no facis trampes 😉</p>
+      <p>🔊 Puja el volum abans d'obrir-lo: cada regal porta una cançó.</p>
+      <p>💛 Els que ja hagis obert els pots tornar a obrir sempre que vulguis.</p>
+    </div>
+    <button class="start" id="start">Som-hi!</button>
+    <p class="sign" id="iSign"></p>
+  </article>
+</div>
+
+<button class="help" id="help" aria-label="Veure instruccions">?</button>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   ✏️  AQUÍ OMPLES EL CONTINGUT, MARC
+   ---------------------------------------------------------------------
+   - missatge : el text principal (deixa una línia en blanc amb \n\n per fer paràgrafs)
+   - canco / artista : la cançó
+   - frase : la frase de la cançó que hagis triat
+   - despres : (opcional) text que surt després de la cançó
+   - firma : (opcional) firma especial d'aquell dia; si no n'hi ha, posa "— Marc"
+   - youtube : l'ID del vídeo (el que va després de "v=" a l'enllaç)
+               ex: https://www.youtube.com/watch?v=dQw4w9WgXcQ -> "dQw4w9WgXcQ"
+   - inici : segon on vols que comenci (perquè soni just la frase). 0 = des del principi
+   - audio : (opcional) en lloc de YouTube, un mp3 al costat del fitxer, ex: "musica/dia20.mp3"
+   ===================================================================== */
+const CONFIG = {
+  nom: "Mar",
+  firma: "Marc",
+  any: 2026,
+  horaObertura: 9,   // 9:00 del matí
+  dies: [
+    {
+      dia: 20,
+      missatge: "Aquest és el primer regal dels 12, espero que t'agradi molt, ho he fet amb tot l'amor del món. Per inaugurar aquest regal, m'agradaria fer-te saber que en poc temps t'has convertit en una de les persones més importants de la meva vida i que em costa molt imaginar-me un futur en el que tu no hi siguis. Gràcies per deixar-me formar part de la teva vida, t'estimo!\n\nPer acabar, com hauràs llegit, cada dia et dedicaré una part d'una cançó que em recordi o que vulgui compartir amb tu, i la d'avui, com no podia ser d'altra manera, és aquesta:",
+      canco: "La Salvación",
+      artista: "Arde Bogotá",
+      frase: "Y ahora sé que la salvación estaba dentro de un beso",
+      despres: "Després de males experiències i de moments molt durs, t'has convertit en el meu lloc segur, i besar-te és el privilegi més gran del món.",
+      firma: "Atentament, el futur amor de la teva vida.",
+      audio: "musica/dia20.mp3",
+      inici: 0
+    },
+    { dia: 21, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 22, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 23, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 24, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 25, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 26, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 27, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 28, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 29, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 30, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+    { dia: 31, missatge: "[Escriu aquí el missatge]", canco: "[Títol]", artista: "[Artista]", frase: "[Frase de la cançó]", youtube: "", inici: 0 },
+  ]
+};
+/* ===================================================================== */
+
+// Per provar-ho tot desbloquejat: obre el fitxer amb ?prova al final (index.html?prova)
+const PREVIEW = new URLSearchParams(location.search).has("prova");
+
+const COLORS = [
+  ["#c0392b", "#f6c453"], ["#2e8b57", "#fff8ec"], ["#2c5aa0", "#f6c453"],
+  ["#8e44ad", "#fff8ec"], ["#d35400", "#2e8b57"], ["#b03a5b", "#f6c453"],
+];
+const SIZES = [[70,60],[62,70],[78,54],[66,64],[74,58],[60,66]];
+const STORE = "regals-mar-oberts";
+const opened = new Set(JSON.parse(localStorage.getItem(STORE) || "[]"));
+
+const unlockDate = d => new Date(CONFIG.any, 11, d.dia, CONFIG.horaObertura, 0, 0);
+const isUnlocked = d => PREVIEW || new Date() >= unlockDate(d);
+
+document.getElementById("title").textContent = `Per a tu, ${CONFIG.nom}`;
+document.getElementById("footer").textContent = `Amb carinyo, ${CONFIG.firma} ♥`;
+
+/* ---------- Regals ---------- */
+const giftsEl = document.getElementById("gifts");
+function renderGifts() {
+  giftsEl.innerHTML = "";
+  CONFIG.dies.forEach((d, i) => {
+    const [c, r] = COLORS[i % COLORS.length];
+    const [w, h] = SIZES[i % SIZES.length];
+    const b = document.createElement("button");
+    b.className = "gift";
+    b.style.cssText = `--c:${c};--r:${r};--w:${w}px;--h:${h}px`;
+    b.setAttribute("aria-label", `Regal del dia ${d.dia}`);
+    b.innerHTML = `<span class="lid"></span><span class="bow"></span><span class="num">${d.dia}</span>`;
+    if (!isUnlocked(d)) b.classList.add("locked");
+    else if (opened.has(d.dia)) b.classList.add("opened");
+    else b.classList.add("ready");
+    b.addEventListener("click", () => onGift(d, b));
+    giftsEl.appendChild(b);
+  });
+}
+
+function onGift(d, el) {
+  if (!isUnlocked(d)) {
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    showToast(`Encara no! 🤫 S'obre el ${d.dia} de desembre a les ${CONFIG.horaObertura}:00`);
+    return;
+  }
+  opened.add(d.dia);
+  localStorage.setItem(STORE, JSON.stringify([...opened]));
+  el.classList.remove("ready"); el.classList.add("opened");
+  startAudio(d); // s'engega dins del clic perquè el navegador no la bloquegi
+  setTimeout(() => openCard(d), 350);
+}
+
+/* ---------- Música (mp3 local) ---------- */
+const music = new Audio();
+music.controls = true;
+music.preload = "auto";
+function startAudio(d) {
+  music.pause();
+  if (!d.audio) return;
+  music.src = `${d.audio}#t=${d.inici || 0}`;
+  music.play().catch(err => console.warn("No s'ha pogut reproduir:", err));
+}
+
+/* ---------- Targeta ---------- */
+const overlay = document.getElementById("overlay");
+const player = document.getElementById("cPlayer");
+
+function openCard(d) {
+  document.getElementById("cDate").textContent = `${d.dia} de desembre`;
+  document.getElementById("cTitle").textContent = `Hola, ${CONFIG.nom}`;
+  document.getElementById("cMessage").textContent = d.missatge;
+  document.getElementById("cAfter").textContent = d.despres || "";
+  document.getElementById("cSong").textContent = `${d.canco} · ${d.artista}`;
+  document.getElementById("cQuote").textContent = d.frase;
+  document.getElementById("cSign").textContent = d.firma || `— ${CONFIG.firma}`;
+
+  player.innerHTML = "";
+  player.className = "player";
+  document.querySelectorAll(".yt-link").forEach(a => a.remove());
+  if (d.audio) {
+    player.classList.add("audio");
+    player.appendChild(music);
+  } else if (d.youtube) {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube.com/embed/${d.youtube}?autoplay=1&start=${d.inici || 0}&rel=0&playsinline=1`;
+    f.allow = "autoplay; encrypted-media";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.allowFullscreen = true;
+    player.appendChild(f);
+    const link = document.createElement("a");
+    link.className = "yt-link";
+    link.href = `https://www.youtube.com/watch?v=${d.youtube}&t=${d.inici || 0}s`;
+    link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "No sona? Escolta-la aquí ▶";
+    player.after(link);
+  } else {
+    player.style.display = "none";
+  }
+  if (d.audio || d.youtube) player.style.display = "";
+
+  overlay.classList.add("show");
+  confetti();
+}
+
+function closeCard() {
+  overlay.classList.remove("show");
+  music.pause(); // atura la música
+  setTimeout(() => { player.innerHTML = ""; }, 350);
+}
+document.getElementById("close").addEventListener("click", closeCard);
+overlay.addEventListener("click", e => { if (e.target === overlay) closeCard(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
+
+/* ---------- Compte enrere ---------- */
+function updateCountdown() {
+  const el = document.getElementById("countdown");
+  const next = CONFIG.dies.find(d => !isUnlocked(d));
+  if (!next) { el.textContent = "Tots els regals ja són teus 💛"; return; }
+  const ms = unlockDate(next) - new Date();
+  const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4), s = Math.floor(ms % 6e4 / 1000);
+  el.textContent = `Proper regal en ${h}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s 🎁`;
+  if (ms <= 1000) setTimeout(renderGifts, 1200);
+}
+
+/* ---------- Avís ---------- */
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ---------- Neu i confeti ---------- */
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement("span");
+  s.className = "snowflake"; s.textContent = Math.random() > .5 ? "❄" : "•";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = (6 + Math.random() * 12) + "px";
+  s.style.animationDuration = (7 + Math.random() * 10) + "s";
+  s.style.animationDelay = (-Math.random() * 15) + "s";
+  s.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+  document.body.appendChild(s);
+}
+
+function confetti() {
+  const emojis = ["✨", "💛", "⭐", "❄", "🎶"];
+  for (let i = 0; i < 26; i++) {
+    const c = document.createElement("span");
+    c.textContent = emojis[i % emojis.length];
+    c.style.cssText = `position:fixed;left:50%;top:50%;z-index:60;pointer-events:none;font-size:${14+Math.random()*12}px;transition:transform 1.2s ease-out, opacity 1.2s`;
+    document.body.appendChild(c);
+    const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 180;
+    requestAnimationFrame(() => {
+      c.style.transform = `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) rotate(${Math.random()*360}deg)`;
+      c.style.opacity = "0";
+    });
+    setTimeout(() => c.remove(), 1300);
+  }
+}
+
+/* ---------- Instruccions (el primer cop) ---------- */
+const intro = document.getElementById("intro");
+document.getElementById("iTitle").textContent = `Hola, ${CONFIG.nom}`;
+document.getElementById("iHour").textContent = `${CONFIG.horaObertura}:00`;
+document.getElementById("iSign").textContent = `— ${CONFIG.firma}`;
+const INTRO_KEY = "regals-mar-intro-vista";
+function closeIntro() {
+  intro.classList.remove("show");
+  localStorage.setItem(INTRO_KEY, "1");
+}
+document.getElementById("start").addEventListener("click", closeIntro);
+intro.addEventListener("click", e => { if (e.target === intro) closeIntro(); });
+document.getElementById("help").addEventListener("click", () => intro.classList.add("show"));
+if (!localStorage.getItem(INTRO_KEY) || PREVIEW) setTimeout(() => intro.classList.add("show"), 400);
+
+renderGifts();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
