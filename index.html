@@ -326,6 +326,13 @@ const CONFIG = {
 // Per provar-ho tot desbloquejat: obre el fitxer amb ?prova al final (index.html?prova)
 const PREVIEW = new URLSearchParams(location.search).has("prova");
 
+// Per tornar a tancar tots els regals en aquest dispositiu: ?reinicia
+if (new URLSearchParams(location.search).has("reinicia")) {
+  localStorage.removeItem("regals-mar-oberts");
+  localStorage.removeItem("regals-mar-intro-vista");
+  history.replaceState(null, "", location.pathname);
+}
+
 const COLORS = [
   ["#c0392b", "#f6c453"], ["#2e8b57", "#fff8ec"], ["#2c5aa0", "#f6c453"],
   ["#8e44ad", "#fff8ec"], ["#d35400", "#2e8b57"], ["#b03a5b", "#f6c453"],
